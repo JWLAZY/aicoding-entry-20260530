@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9.9 AI 体验课报名锁座码</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5d6978;
+      --line: #dfe5ec;
+      --soft: #f5f8fb;
+      --accent: #0f8b8d;
+      --accent-dark: #0b696b;
+      --warn: #d97706;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--soft);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+    }
+
+    .page {
+      width: min(100%, 720px);
+      margin: 0 auto;
+      background: var(--white);
+      min-height: 100svh;
+    }
+
+    .hero {
+      padding: 28px 20px 22px;
+      background: linear-gradient(135deg, #e8f5f5 0%, #fff8e7 100%);
+      border-bottom: 1px solid rgba(15, 139, 141, 0.14);
+    }
+
+    .brand {
+      margin: 0 0 8px;
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 9vw, 44px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .fact {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 139, 141, 0.16);
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .fact strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      margin-top: 7px;
+      flex: 0 0 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    main {
+      padding: 22px 20px 30px;
+    }
+
+    .notice {
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--warn);
+      background: #fff8ed;
+      color: #6d4c1f;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    label,
+    legend {
+      display: block;
+      margin: 0 0 7px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      min-height: 46px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 139, 141, 0.14);
+    }
+
+    fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      font-weight: 600;
+    }
+
+    .choice input {
+      width: 18px;
+      min-height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .submit-row {
+      position: sticky;
+      bottom: 0;
+      margin: 4px -20px -30px;
+      padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      min-height: 50px;
+      background: var(--accent);
+      color: var(--white);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      background: #8aa7a8;
+      cursor: wait;
+    }
+
+    .status {
+      display: none;
+      margin: 18px 0 0;
+      padding: 14px;
+      border-radius: 8px;
+      background: #e9f8ee;
+      color: #155c32;
+      font-weight: 700;
+    }
+
+    .status[data-state="error"] {
+      background: #fff1f2;
+      color: #9f1239;
+    }
+
+    .fineprint {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (min-width: 680px) {
+      .hero,
+      main {
+        padding-left: 34px;
+        padding-right: 34px;
+      }
+
+      .facts {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .submit-row {
+        margin-left: -34px;
+        margin-right: -34px;
+        padding-left: 34px;
+        padding-right: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="brand">AICoding AI 编程中心·城关校区</p>
+      <h1>扫码报名｜9.9 元锁电脑位</h1>
+      <p class="subtitle">90 分钟做出 AI 角色图 + 互动网页作品，家长最后 15 分钟看成果。</p>
+      <div class="facts" aria-label="课程信息">
+        <div class="fact"><span class="dot"></span><span><strong>上课时间</strong>2026 年 5 月 30 日（周六）15:30-17:00</span></div>
+        <div class="fact"><span class="dot"></span><span><strong>名额规则</strong>12 个电脑位，满 10 人开课，13-15 名候补</span></div>
+        <div class="fact"><span class="dot"></span><span><strong>适合学生</strong>小学五年级到初二，对 AI、网页、游戏或绘画感兴趣</span></div>
+        <div class="fact"><span class="dot"></span><span><strong>正课口径</strong>8 节作品营 1080 元，199 定金，2 人同行 980 元/人</span></div>
+      </div>
+    </header>
+
+    <main>
+      <p class="notice">本入口只用于 9.9 体验课报名锁座，不承接作品上传。</p>
+
+      <form id="trialForm" action="https://webhook.site/8f07d3ef-eea6-49c0-9521-08df3bfd8c9e" method="post">
+        <input type="hidden" name="entry_type" value="9.9 AI 体验课报名锁座">
+        <input type="hidden" name="预约场次" value="2026 年 5 月 30 日（周六）15:30-17:00">
+        <input type="hidden" name="payload_json" value="">
+
+        <div>
+          <label for="childName">孩子姓名</label>
+          <input id="childName" name="孩子姓名" autocomplete="name" required>
+        </div>
+
+        <div>
+          <label for="grade">年级</label>
+          <select id="grade" name="年级" required>
+            <option value="">请选择</option>
+            <option>五年级</option>
+            <option>六年级</option>
+            <option>初一</option>
+            <option>初二</option>
+            <option>其他，备注说明</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="school">学校</label>
+          <input id="school" name="学校" required>
+        </div>
+
+        <div>
+          <label for="parentName">家长姓名</label>
+          <input id="parentName" name="家长姓名" autocomplete="name" required>
+        </div>
+
+        <div>
+          <label for="parentContact">家长电话/微信</label>
+          <input id="parentContact" name="家长电话/微信" inputmode="tel" autocomplete="tel" required>
+        </div>
+
+        <div>
+          <label for="source">来源</label>
+          <select id="source" name="来源" required>
+            <option value="">请选择</option>
+            <option>朋友圈私聊</option>
+            <option>家长群</option>
+            <option>校门口/社区地推</option>
+            <option>短视频/朋友圈作品展示</option>
+            <option>老带新</option>
+            <option>老学员/老家长</option>
+            <option>其他</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="session">预约场次</label>
+          <input id="session" value="2026 年 5 月 30 日（周六）15:30-17:00" disabled>
+        </div>
+
+        <fieldset>
+          <legend>是否已付 9.9</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="是否已付 9.9" value="已付" required>已付</label>
+            <label class="choice"><input type="radio" name="是否已付 9.9" value="未付" required>未付</label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="remark">备注</label>
+          <textarea id="remark" name="备注" placeholder="如孩子兴趣、同行同学、需要老师回电时间"></textarea>
+        </div>
+
+        <div class="submit-row">
+          <button id="submitButton" type="submit">提交报名信息</button>
+        </div>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <p class="fineprint">报名信息仅用于本次体验课锁座、到课提醒和老师跟进；不收集无关未成年人敏感信息。</p>
+    </main>
+  </div>
+
+  <script>
+    const form = document.querySelector('#trialForm');
+    const button = document.querySelector('#submitButton');
+    const statusBox = document.querySelector('#status');
+
+    function collectPayload(formElement) {
+      const data = new FormData(formElement);
+      data.set('提交时间', new Date().toISOString());
+      const payload = {};
+      for (const [key, value] of data.entries()) {
+        if (key !== 'payload_json') {
+          payload[key] = value;
+        }
+      }
+      data.set('payload_json', JSON.stringify(payload));
+      return data;
+    }
+
+    function showStatus(message, state) {
+      statusBox.textContent = message;
+      statusBox.dataset.state = state;
+      statusBox.style.display = 'block';
+      statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      button.textContent = '正在提交...';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: collectPayload(form)
+        });
+
+        if (!response.ok) {
+          throw new Error('submit failed');
+        }
+
+        form.reset();
+        showStatus('报名信息已收到，老师会确认 9.9 锁座和上课提醒。', 'success');
+      } catch (error) {
+        showStatus('提交遇到网络问题，请稍后再试或把本页截图发给老师。', 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = '提交报名信息';
+      }
+    });
+  </script>
+</body>
+</html>

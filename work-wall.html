@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI作品收集/作品墙码</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #151b22;
+      --muted: #5e6875;
+      --line: #dfe4ea;
+      --soft: #f6f7f3;
+      --accent: #476a2b;
+      --accent-dark: #344f1f;
+      --gold: #b7791f;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--soft);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+    }
+
+    .page {
+      width: min(100%, 720px);
+      margin: 0 auto;
+      background: var(--white);
+      min-height: 100svh;
+    }
+
+    .hero {
+      padding: 28px 20px 22px;
+      background: linear-gradient(135deg, #edf7e8 0%, #fff8ec 100%);
+      border-bottom: 1px solid rgba(71, 106, 43, 0.16);
+    }
+
+    .brand {
+      margin: 0 0 8px;
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 9vw, 44px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .wall-note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border: 1px solid rgba(71, 106, 43, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
+    }
+
+    main {
+      padding: 22px 20px 30px;
+    }
+
+    .notice {
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--gold);
+      background: #fff8ed;
+      color: #684315;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      margin: 0 0 7px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      min-height: 46px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    input[type="file"] {
+      padding-top: 12px;
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(71, 106, 43, 0.14);
+    }
+
+    .hint {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .checkline {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      font-weight: 600;
+    }
+
+    .checkline input {
+      width: 18px;
+      min-height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex: 0 0 18px;
+    }
+
+    .submit-row {
+      position: sticky;
+      bottom: 0;
+      margin: 4px -20px -30px;
+      padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      min-height: 50px;
+      background: var(--accent);
+      color: var(--white);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      background: #93a283;
+      cursor: wait;
+    }
+
+    .status {
+      display: none;
+      margin: 18px 0 0;
+      padding: 14px;
+      border-radius: 8px;
+      background: #edf8e7;
+      color: #25551f;
+      font-weight: 700;
+    }
+
+    .status[data-state="error"] {
+      background: #fff1f2;
+      color: #9f1239;
+    }
+
+    .privacy {
+      margin: 18px 0 0;
+      padding: 14px;
+      background: #f6f7f3;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (min-width: 680px) {
+      .hero,
+      main {
+        padding-left: 34px;
+        padding-right: 34px;
+      }
+
+      .submit-row {
+        margin-left: -34px;
+        margin-right: -34px;
+        padding-left: 34px;
+        padding-right: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="brand">AICoding AI 编程中心·城关校区</p>
+      <h1>扫码上传作品｜进入作品墙</h1>
+      <p class="subtitle">上传 AI 角色图、网页作品链接和展示视频素材，老师审核后同步到作品墙/群相册。</p>
+      <div class="wall-note">作品墙对外展示只露孩子名/昵称，不露电话和学校全称。</div>
+    </header>
+
+    <main>
+      <p class="notice">本入口只用于作品上传、授权和作品墙/群相册查看，不处理体验课报名锁座。</p>
+
+      <form id="workForm" action="https://webhook.site/672e2775-a5ce-4bc4-9d42-cfc6c80526fb" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="entry_type" value="AI作品收集/作品墙">
+        <input type="hidden" name="payload_json" value="">
+
+        <div>
+          <label for="displayName">孩子姓名/昵称</label>
+          <input id="displayName" name="孩子姓名/昵称" autocomplete="name" required>
+          <p class="hint">建议填写孩子名或昵称，作品墙不会展示家长联系方式。</p>
+        </div>
+
+        <div>
+          <label for="grade">年级</label>
+          <select id="grade" name="年级" required>
+            <option value="">请选择</option>
+            <option>五年级</option>
+            <option>六年级</option>
+            <option>初一</option>
+            <option>初二</option>
+            <option>其他</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="topic">作品主题</label>
+          <select id="topic" name="作品主题" required>
+            <option value="">请选择</option>
+            <option>AI 宠物伙伴</option>
+            <option>AI 游戏角色卡</option>
+            <option>AI 家乡推荐官</option>
+            <option>其他主题</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="roleImage">AI 角色图</label>
+          <input id="roleImage" name="AI 角色图" type="file" accept="image/*" required>
+          <p class="hint">至少上传 1 张图片，建议用孩子生成的 AI 角色图。</p>
+        </div>
+
+        <div>
+          <label for="workUrl">网页截图/链接</label>
+          <input id="workUrl" name="网页作品链接" type="url" inputmode="url" placeholder="https://..." required>
+          <p class="hint">填写网页作品链接；如还没有链接，可先在备注里说明。</p>
+        </div>
+
+        <div>
+          <label for="screenshot">网页截图</label>
+          <input id="screenshot" name="网页截图" type="file" accept="image/*">
+        </div>
+
+        <div>
+          <label for="video">10-20 秒展示视频</label>
+          <input id="video" name="10-20 秒展示视频" type="file" accept="video/*">
+        </div>
+
+        <label class="checkline">
+          <input type="checkbox" name="家长授权勾选" value="已授权作品墙展示" required>
+          <span>家长授权勾选：同意老师将孩子作品用于本次课程作品墙/群相册展示，公开展示时不露电话和学校全称。</span>
+        </label>
+
+        <div>
+          <label for="parentContact">家长联系方式</label>
+          <input id="parentContact" name="家长联系方式" inputmode="tel" autocomplete="tel" required>
+        </div>
+
+        <div>
+          <label for="remark">备注</label>
+          <textarea id="remark" name="备注" placeholder="如作品亮点、孩子想展示的话、视频暂缺原因"></textarea>
+        </div>
+
+        <div class="submit-row">
+          <button id="submitButton" type="submit">提交作品信息</button>
+        </div>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <p class="privacy">作品信息已收到后，老师会审核授权和素材完整度，再同步到「0530 AI互动网页作品墙」和班级群相册。</p>
+    </main>
+  </div>
+
+  <script>
+    const form = document.querySelector('#workForm');
+    const button = document.querySelector('#submitButton');
+    const statusBox = document.querySelector('#status');
+
+    function describeFile(file) {
+      if (!file || !file.name) {
+        return '';
+      }
+      return `${file.name} (${file.type || 'unknown'}, ${file.size} bytes)`;
+    }
+
+    function collectPayload(formElement) {
+      const data = new FormData(formElement);
+      data.set('提交时间', new Date().toISOString());
+      const payload = {};
+
+      for (const element of formElement.elements) {
+        if (!element.name || element.name === 'payload_json') {
+          continue;
+        }
+
+        if (element.type === 'file') {
+          payload[element.name] = Array.from(element.files || []).map(describeFile).filter(Boolean);
+        } else if (element.type === 'checkbox') {
+          payload[element.name] = element.checked ? element.value : '';
+        } else if (!['submit', 'button'].includes(element.type)) {
+          payload[element.name] = element.value;
+        }
+      }
+
+      payload.entry_type = 'AI作品收集/作品墙';
+      payload.公开展示规则 = '对外展示只露孩子名/昵称，不露电话和学校全称';
+      payload.提交时间 = data.get('提交时间');
+      data.set('payload_json', JSON.stringify(payload));
+      return data;
+    }
+
+    function showStatus(message, state) {
+      statusBox.textContent = message;
+      statusBox.dataset.state = state;
+      statusBox.style.display = 'block';
+      statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      button.textContent = '正在提交...';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: collectPayload(form)
+        });
+
+        if (!response.ok) {
+          throw new Error('submit failed');
+        }
+
+        form.reset();
+        showStatus('作品信息已收到，老师会审核授权后放入作品墙/群相册。', 'success');
+      } catch (error) {
+        showStatus('提交遇到网络问题，请稍后再试或把本页截图发给老师。', 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = '提交作品信息';
+      }
+    });
+  </script>
+</body>
+</html>
